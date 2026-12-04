@@ -78,39 +78,39 @@ K --> L[(Local H2 Relational Database)]
 Every screen in **Axentra™ Workspace** shares a unified corporate design system featuring light/dark theme switching, persistent workspace status indicators (`System Operational`), and role-aware navigation.
 
 ### 1. Authentication & Passwordless Demo Portal
-![Sign In Portal](docs/screenshots/01-login-portal.png)
+![Sign In Portal](docs/screenshots/IMG01.png)
 * **How It Works:** Serving as the entry point at `http://localhost:8080/login.html`, the split-screen login portal pairs a custom vector workspace illustration on the left with a centered authentication card on the right. Authorized staff sign in with a **User ID or Email** and **Password** (with visibility toggle and **Remember User ID** persistence), while evaluators can click **Continue with Demo Profile** to launch an instant, passwordless session without manual setup.
 
 ### 2. Executive Admin Dashboard & Live Analytics
-![Admin Dashboard](docs/screenshots/02-admin-dashboard.png)
+![Admin Dashboard](docs/screenshots/IMG02.png)
 * **How It Works:** Once authenticated into the administrative workspace, the main **Dashboard** displays a five-filter control bar (**Date Range**, **Academic Year**, **Department**, **Batch**, and **Session**) with a live refresh timestamp. Below the filters, five KPI summary cards track **Total Students (126)**, **Present Today**, **Absent Today**, **Attendance %**, and **Not Yet Marked**, feeding real-time **Today's Attendance**, **Department Comparison**, **Weekly Track**, and **Session Track** visualizations.
 
 ### 3. Analytics Center & Unified Workspace Shell
-![Analytics Center](docs/screenshots/03-analytics-center.png)
+![Analytics Center](docs/screenshots/IMG03.png)
 * **How It Works:** The persistent workspace shell frames every module with a fixed left navigation sidebar (**Dashboard**, **Mark Attendance**, **Attendance Logs**, **Members**, **Users & Roles**, **Departments**, **Batches**, **Sections**, **Reports**, **Audit Logs**, **Settings**) and a top utility header displaying the active user role badge, **Dark** mode toggle, and an **Attendance View** switcher that lets dual-role administrators jump directly into the operator marking interface.
 
 ### 4. Admin Mark Attendance Roster
-![Admin Mark Attendance](docs/screenshots/04-admin-mark-attendance.png)
+![Admin Mark Attendance](docs/screenshots/IMG04.png)
 * **How It Works:** Administrators can override or record attendance for any unit by selecting **Department**, **Section**, **Session (`FN` / `AN` / `EV`)**, **Date**, and **Status**, then clicking **Load Students**. A live summary banner updates counts (`Total 126 · Present · Absent · On Duty · Unmarked`) dynamically as operators click each student's **Status (Click to Cycle)** button in the roster table.
 
 ### 5. Operator / Faculty Session Portal
-![Teacher & Operator Dashboard](docs/screenshots/05-operator-dashboard.png)
+![Teacher & Operator Dashboard](docs/screenshots/IMG05.png)
 * **How It Works:** Designed for focused daily attendance capture, the operator view streamlines navigation (**My Classes**, **Mark Attendance**, **Attendance History**, **Reports**, **Profile**) and displays three live session status cards (**Morning Session `FN` 09:00–12:30**, **Afternoon Session `AN` 13:30–16:30**, and **Evening Session `EV` 17:00–19:00**) paired with a real-time clock. Session cards automatically display `OPEN` or `CLOSED` badges based on configured timings so attendance is only submitted during authorized windows.
 
 ### 6. Member & Student Registration
-![Register New Student](docs/screenshots/06-member-registration.png)
+![Register New Student](docs/screenshots/IMG06.png)
 * **How It Works:** The **Members** module provides a structured **Register New Student** form capturing **Full Name**, **Register Number**, **Department**, cascading **Section** options (unlocked once a department is chosen), **Year**, non-section training **Batches** (such as Python Training or Placement Training), **Student Type** (`Day Scholar` / `Hosteller`), **Evening Class Access**, and optional **Gender** before persisting the record to the local database.
 
 ### 7. Granular Role-Based Access Control (`Manage Access`)
-![Manage Access Modal](docs/screenshots/07-rbac-manage-access.png)
+![Manage Access Modal](docs/screenshots/IMG07.png)
 * **How It Works:** Inside **Users & Roles**, clicking **Manage Access** opens a security modal where a System Admin assigns a primary role (**Admin**, **Co-Admin**, or **User**), toggles **Account Active** and **Allow Teacher / Attendance View**, and configures 11 fine-grained **Co-Admin Permissions** (covering user management, unit setup, CSV bulk import, operator scopes, attendance editing, session unlocking, analytics, report exports, and audit logs). Applying changes requires entering the **Admin Password** at the bottom of the dialog.
 
 ### 8. Attendance Logs & Exportable Reports
-![Attendance & Reports](docs/screenshots/08-reports-module.png)
+![Attendance & Reports](docs/screenshots/IMG08.png)
 * **How It Works:** The **Reports** center provides an 11-parameter query builder (**Report Type**, **Date**, **Academic Year**, **Department**, **Section**, **Batch**, **Session**, **Student Name**, **Register Number**, **Evening Class Access**, and **Status**) alongside **Search** and **Download PDF** actions. Matching records render in a paginated table displaying serial number, register number, student name, date, session, status, and the operator who marked the entry.
 
 ### 9. Institutional System Settings
-![Institutional System Settings](docs/screenshots/09-system-settings.png)
+![Institutional System Settings]
 * **How It Works:** The **Settings** console organizes system-wide rules into six independent configuration cards: **Workspace Information** (name, address, workspace lead), **Academic Year** (`2026-2027`), **Attendance Rules** (`Shortage Threshold %` set to `75`), **Session Timings** (24-hour `HH:mm` windows for `FN`, `AN`, and `EV`), **Dashboard Display** (8 checkboxes controlling visible charts and cards), and **Refresh Timing** (`In-Session` and `Idle Poll` intervals in seconds).
 
 ---
