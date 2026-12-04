@@ -78,7 +78,7 @@ K --> L[(Local H2 Relational Database)]
 Every screen in **Axentra™ Workspace** shares a unified corporate design system featuring light/dark theme switching (`Dark` toggle), a persistent footer status indicator (`System Operational`), and role-aware navigation.
 
 ### 1. Authentication & Passwordless Demo Portal
-![Sign In Portal](docs/screenshots/IMG01.jpg)
+![Sign In Portal](docs/screenshots/IMG01.png)
 * **How It Works:** Serving as the entry point at `http://localhost:8080/login.html`, the split-screen login portal pairs a custom workspace illustration on the left with a centered **Sign In** card on the right. Authorized staff sign in using a **User ID or Email** and **Password** (with a password visibility toggle, **Remember User ID** checkbox, and **Forgot password?** link), while evaluators can click **Continue with Demo Profile** to launch an instant, passwordless session without manual setup.
 
 ### 2. Executive Admin Dashboard & Live Analytics
