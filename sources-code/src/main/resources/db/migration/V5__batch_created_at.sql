@@ -1,0 +1,3 @@
+ALTER TABLE batches ADD COLUMN created_at TIMESTAMP;
+UPDATE batches SET created_at = CURRENT_TIMESTAMP WHERE created_at IS NULL;
+ALTER TABLE batches ALTER COLUMN created_at SET NOT NULL;

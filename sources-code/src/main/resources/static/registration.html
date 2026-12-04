@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Member Registration · Axentra™</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/dashboard.css">
+    <link rel="stylesheet" href="css/axentra-corporate.css">
+</head>
+<body>
+    <div id="axentra-top-floor"></div>
+    <div id="alert-container" class="alert-container"></div>
+
+    <main class="ax-page-main" style="max-width:680px;margin:2rem auto;padding:0 1rem;width:100%;">
+        <div class="ax-card" style="padding:1.75rem;border-radius:10px;border-top:4px solid var(--ax-blue);">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:1.25rem;flex-wrap:wrap;gap:0.75rem;">
+                <div>
+                    <span class="ax-badge-blue">Directory Enrollment</span>
+                    <h2 style="margin:0.35rem 0 0;font-size:1.3rem;font-weight:800;">
+                        Register New <span data-ax-label="student">Member</span>
+                    </h2>
+                </div>
+                <a href="admin-dashboard.html" class="ax-btn-secondary" style="text-decoration:none;font-size:0.82rem;">← Back to Console</a>
+            </div>
+
+            <div id="registration-message" class="hidden" style="margin-bottom:1rem;"></div>
+
+            <form id="registration-form" style="display:grid;gap:1rem;">
+                <div>
+                    <label for="r-name" style="display:block;font-weight:700;font-size:0.84rem;margin-bottom:0.35rem;">Full Name</label>
+                    <input type="text" id="r-name" class="form-control" required aria-label="Full Name" placeholder="Enter full name" style="width:100%;padding:0.6rem 0.75rem;">
+                </div>
+
+                <div>
+                    <label for="r-register-number" style="display:block;font-weight:700;font-size:0.84rem;margin-bottom:0.35rem;">Member ID / Register Number</label>
+                    <input type="text" id="r-register-number" class="form-control" required aria-label="Register Number" placeholder="e.g. AXN26CS001" style="width:100%;padding:0.6rem 0.75rem;">
+                </div>
+
+                <div>
+                    <label for="r-dept" style="display:block;font-weight:700;font-size:0.84rem;margin-bottom:0.35rem;" data-ax-label="department">Department</label>
+                    <select id="r-dept" class="form-control" required aria-label="Department" style="width:100%;padding:0.6rem 0.75rem;"></select>
+                </div>
+
+                <div>
+                    <label for="r-batch" style="display:block;font-weight:700;font-size:0.84rem;margin-bottom:0.35rem;" data-ax-label="batch">Batch</label>
+                    <select id="r-batch" class="form-control" required aria-label="Batch" disabled style="width:100%;padding:0.6rem 0.75rem;">
+                        <option value="">Select Department first</option>
+                    </select>
+                </div>
+
+                <div style="display:flex;justify-content:flex-end;gap:0.75rem;margin-top:0.5rem;">
+                    <button type="submit" class="ax-btn-primary" id="registration-submit-btn">Register Member</button>
+                </div>
+            </form>
+        </div>
+    </main>
+
+    <div id="axentra-down-floor"></div>
+
+    <script type="module" src="js/layout.js"></script>
+    <script type="module" src="js/authGuard.js"></script>
+    <script type="module" src="js/registration.js"></script>
+</body>
+</html>
