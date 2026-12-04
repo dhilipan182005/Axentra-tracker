@@ -69,49 +69,45 @@ K --> L[(Local H2 Relational Database)]
 ### Institutional & Workspace Configuration
 * Centralized control over workspace identity, active academic year, and attendance shortage thresholds
 * Configurable 24-hour session schedules, dashboard widget visibility, and UI polling intervals
-* Zero external dependency setup—runs locally on `localhost:8080` with automatic database seeding
+* Self-contained local setup—runs directly on `localhost:8080` with automatic database seeding
 
 ---
 
 ## Visual Walkthrough & Interface Guide
 
-Every screen in **Axentra™ Workspace** shares a unified corporate design system featuring light/dark theme switching, persistent workspace status indicators (`System Operational`), and role-aware navigation.
+Every screen in **Axentra™ Workspace** shares a unified corporate design system featuring light/dark theme switching (`Dark` toggle), a persistent footer status indicator (`System Operational`), and role-aware navigation.
 
 ### 1. Authentication & Passwordless Demo Portal
-![Sign In Portal](docs/screenshots/IMG01.png)
-* **How It Works:** Serving as the entry point at `http://localhost:8080/login.html`, the split-screen login portal pairs a custom vector workspace illustration on the left with a centered authentication card on the right. Authorized staff sign in with a **User ID or Email** and **Password** (with visibility toggle and **Remember User ID** persistence), while evaluators can click **Continue with Demo Profile** to launch an instant, passwordless session without manual setup.
+![Sign In Portal](docs/screenshots/IMG01.jpg)
+* **How It Works:** Serving as the entry point at `http://localhost:8080/login.html`, the split-screen login portal pairs a custom workspace illustration on the left with a centered **Sign In** card on the right. Authorized staff sign in using a **User ID or Email** and **Password** (with a password visibility toggle, **Remember User ID** checkbox, and **Forgot password?** link), while evaluators can click **Continue with Demo Profile** to launch an instant, passwordless session without manual setup.
 
 ### 2. Executive Admin Dashboard & Live Analytics
 ![Admin Dashboard](docs/screenshots/IMG02.png)
-* **How It Works:** Once authenticated into the administrative workspace, the main **Dashboard** displays a five-filter control bar (**Date Range**, **Academic Year**, **Department**, **Batch**, and **Session**) with a live refresh timestamp. Below the filters, five KPI summary cards track **Total Students (126)**, **Present Today**, **Absent Today**, **Attendance %**, and **Not Yet Marked**, feeding real-time **Today's Attendance**, **Department Comparison**, **Weekly Track**, and **Session Track** visualizations.
+* **How It Works:** Once authenticated into the administrative workspace, the **Dashboard** provides a persistent left sidebar (**Dashboard**, **Mark Attendance**, **Attendance Logs**, **Members**, **Departments**, **Batches**, **Sections**, **Reports**, **Audit Logs**) and a five-filter control bar (**Date Range**, **Academic Year**, **Department**, **Batch**, and **Session**) with a live update timestamp. Five KPI summary cards track **Total Students (126)**, **Present Today**, **Absent Today**, **Attendance %**, and **Not Yet Marked**, updating real-time **Today's Attendance**, **Department Comparison**, **Weekly Track**, and **Session Track** visualizations.
 
-### 3. Analytics Center & Unified Workspace Shell
-![Analytics Center](docs/screenshots/IMG03.png)
-* **How It Works:** The persistent workspace shell frames every module with a fixed left navigation sidebar (**Dashboard**, **Mark Attendance**, **Attendance Logs**, **Members**, **Users & Roles**, **Departments**, **Batches**, **Sections**, **Reports**, **Audit Logs**, **Settings**) and a top utility header displaying the active user role badge, **Dark** mode toggle, and an **Attendance View** switcher that lets dual-role administrators jump directly into the operator marking interface.
+### 3. Admin Mark Attendance Roster
+![Admin Mark Attendance](docs/screenshots/IMG03.png)
+* **How It Works:** Administrators can record or override attendance across any unit by selecting **Department**, **Section**, **Session (`FN` / `AN` / `EV`)**, **Date**, and **Status**, then clicking **Load Students**. A live summary banner updates counts (`Total 126 · Present 0 · Absent 0 · On Duty 0 · Unmarked 126`) dynamically as operators click each student's **Status (Click to Cycle)** button (`Unmarked`, `Present`, `Absent`, `On Duty`) in the roster table.
 
-### 4. Admin Mark Attendance Roster
-![Admin Mark Attendance](docs/screenshots/IMG04.png)
-* **How It Works:** Administrators can override or record attendance for any unit by selecting **Department**, **Section**, **Session (`FN` / `AN` / `EV`)**, **Date**, and **Status**, then clicking **Load Students**. A live summary banner updates counts (`Total 126 · Present · Absent · On Duty · Unmarked`) dynamically as operators click each student's **Status (Click to Cycle)** button in the roster table.
+### 4. Member & Student Registration
+![Register New Student](docs/screenshots/IMG04.png)
+* **How It Works:** The **Members** module provides a structured **Register New Student** form capturing **Full Name**, **Register Number**, **Department**, cascading **Section** options (unlocked once a department is selected), **Year**, non-section training **Batches** (such as Python Training or Placement Training), **Student Type** (`Day Scholar` / `Hosteller`), **Evening Class Access**, and optional **Gender** before clicking **Create Student** to persist the record to the local database.
 
-### 5. Operator / Faculty Session Portal
-![Teacher & Operator Dashboard](docs/screenshots/IMG05.png)
-* **How It Works:** Designed for focused daily attendance capture, the operator view streamlines navigation (**My Classes**, **Mark Attendance**, **Attendance History**, **Reports**, **Profile**) and displays three live session status cards (**Morning Session `FN` 09:00–12:30**, **Afternoon Session `AN` 13:30–16:30**, and **Evening Session `EV` 17:00–19:00**) paired with a real-time clock. Session cards automatically display `OPEN` or `CLOSED` badges based on configured timings so attendance is only submitted during authorized windows.
+### 5. Attendance Logs & Exportable Reports
+![Attendance & Reports](docs/screenshots/IMG05.png)
+* **How It Works:** The **Reports** center provides an 11-parameter query builder (**Report Type**, **Date**, **Academic Year**, **Department**, **Section**, **Batch**, **Session**, **Student Name**, **Register Number**, **Evening Class Access**, and **Status**) alongside **Search** and **Download PDF** actions. Matching records render in a paginated table displaying **S.No**, **Register Number**, **Student Name**, **Date**, **Session**, **Status**, and **Marked By**.
 
-### 6. Member & Student Registration
-![Register New Student](docs/screenshots/IMG06.png)
-* **How It Works:** The **Members** module provides a structured **Register New Student** form capturing **Full Name**, **Register Number**, **Department**, cascading **Section** options (unlocked once a department is chosen), **Year**, non-section training **Batches** (such as Python Training or Placement Training), **Student Type** (`Day Scholar` / `Hosteller`), **Evening Class Access**, and optional **Gender** before persisting the record to the local database.
+### 6. Operator / Faculty Session Portal
+![Operator Dashboard](docs/screenshots/IMG06.png)
+* **How It Works:** Accessible via the top **Attendance View** switcher, the operator portal streamlines navigation (**Dashboard**, **My Classes**, **Mark Attendance**, **Attendance History**, **Reports**, **Profile**) and displays three live session status cards (**Morning Session `FN` 09:00–12:30**, **Afternoon Session `AN` 13:30–16:30**, and **Evening Session `EV` 17:00–19:00**) paired with a live clock. Each card displays `OPEN` or `CLOSED` badges based on configured timings so attendance is submitted only during authorized windows, while an **Admin Console** button returns dual-role users to the main administrative view.
 
-### 7. Granular Role-Based Access Control (`Manage Access`)
-![Manage Access Modal](docs/screenshots/IMG07.png)
-* **How It Works:** Inside **Users & Roles**, clicking **Manage Access** opens a security modal where a System Admin assigns a primary role (**Admin**, **Co-Admin**, or **User**), toggles **Account Active** and **Allow Teacher / Attendance View**, and configures 11 fine-grained **Co-Admin Permissions** (covering user management, unit setup, CSV bulk import, operator scopes, attendance editing, session unlocking, analytics, report exports, and audit logs). Applying changes requires entering the **Admin Password** at the bottom of the dialog.
+### 7. Institutional System Settings
+![Institutional System Settings](docs/screenshots/IMG07.png)
+* **How It Works:** The **Settings** console organizes system-wide rules into six independent configuration cards: **1. Workspace Information** (workspace name, address, workspace lead), **2. Academic Year** (`2026-2027`), **3. Attendance Rules** (`Shortage Threshold %` set to `75`), **4. Session Timings** (24-hour `HH:mm` start and end windows for `FN`, `AN`, and `EV`), **5. Dashboard Display** (8 checkboxes controlling visible charts and KPI cards), and **6. Refresh Timing** (`In-Session` and `Idle Poll` intervals in seconds).
 
-### 8. Attendance Logs & Exportable Reports
-![Attendance & Reports](docs/screenshots/IMG08.png)
-* **How It Works:** The **Reports** center provides an 11-parameter query builder (**Report Type**, **Date**, **Academic Year**, **Department**, **Section**, **Batch**, **Session**, **Student Name**, **Register Number**, **Evening Class Access**, and **Status**) alongside **Search** and **Download PDF** actions. Matching records render in a paginated table displaying serial number, register number, student name, date, session, status, and the operator who marked the entry.
-
-### 9. Institutional System Settings
-![Institutional System Settings]
-* **How It Works:** The **Settings** console organizes system-wide rules into six independent configuration cards: **Workspace Information** (name, address, workspace lead), **Academic Year** (`2026-2027`), **Attendance Rules** (`Shortage Threshold %` set to `75`), **Session Timings** (24-hour `HH:mm` windows for `FN`, `AN`, and `EV`), **Dashboard Display** (8 checkboxes controlling visible charts and cards), and **Refresh Timing** (`In-Session` and `Idle Poll` intervals in seconds).
+### 8. Granular Role-Based Access Control (`Manage Access`)
+![Manage Access Modal](docs/screenshots/IMG08.png)
+* **How It Works:** Inside **Users & Roles**, clicking **Manage Access** opens a role governance modal where a System Admin assigns a primary role (**Admin**, **Co-Admin**, or **User**), toggles **Account Active (allow portal sign-in)** and **Allow Teacher / Attendance View**, configures 11 fine-grained **Granular Co-Admin Permissions** (covering user management, unit setup, CSV bulk import, operator scopes, attendance editing, session unlocking, analytics, report exports, and audit logs), sets the **Administrative Scope**, and authorizes changes with their **Admin Password** before clicking **Save Role & Permissions**.
 
 ---
 
@@ -255,7 +251,7 @@ Spring_Boot_API-->>Frontend_UI: Updated Roster & KPI Summary
 
 ## Local Setup & Running on Localhost
 
-This project runs completely locally on `http://localhost:8080` without requiring external cloud accounts or third-party servers.
+This project runs locally on `http://localhost:8080` without requiring external accounts or third-party servers.
 
 ### Prerequisites
 * **Java Development Kit (JDK) 17** or newer installed and configured in `PATH`
@@ -331,10 +327,10 @@ attendance/
 
 The platform implements defense-in-depth controls across authentication, authorization, and data integrity:
 
-* **Stateless JWT Authentication:** Every API call validates a signed JSON Web Token carrying user identity, role tier, and active status.
+* **Stateless JWT Authentication:** API calls validate a signed JSON Web Token carrying user identity, role tier, and active status.
 * **Admin Password Re-Verification:** Modifying user roles, toggling Co-Admin permissions, or changing administrative scopes requires re-entering the current Admin password before the backend accepts the mutation.
 * **Server-Side Permission Enforcement:** UI visibility rules are mirrored by backend `@PreAuthorize` and service-layer permission checks so unauthorized API requests are rejected regardless of client state.
-* **Session Window Integrity:** Operators can only record attendance during configured `FN`, `AN`, or `EV` time windows unless explicitly unlocked by an authorized administrator.
+* **Session Window Integrity:** Operators record attendance only during configured `FN`, `AN`, or `EV` time windows unless explicitly unlocked by an authorized administrator.
 * **Immutable Audit Logging:** Administrative changes, role updates, and attendance overrides are recorded in the system audit log for accountability.
 
 ---
